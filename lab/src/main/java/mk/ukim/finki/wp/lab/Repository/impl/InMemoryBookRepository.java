@@ -1,0 +1,21 @@
+package mk.ukim.finki.wp.lab.Repository.impl;
+
+import mk.ukim.finki.wp.lab.Repository.BookRepository;
+import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
+import mk.ukim.finki.wp.lab.model.Book;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public class InMemoryBookRepository implements BookRepository {
+    @Override
+    public List<Book> findAll() {
+        return DataHolder.books;
+    }
+
+    @Override
+    public List<Book> searchBooks(String text, Double rating) {
+        return DataHolder.books.stream().filter(b -> b.getTitle().toLowerCase().contains(text.toLowerCase()) && b.getAverageRating() >= rating).toList();
+    }
+}
