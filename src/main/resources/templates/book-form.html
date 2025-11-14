@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Form</title>
+</head>
+<body>
+
+<main>
+    <h2 th:text="${bookId != null ? 'Edit' : 'Add'} + 'book'"></h2>
+    <form th:action="'/books' + ${bookId != null ? '/edit/' + bookId: '/add'}" method="POST">
+        <input type="hidden" name="bookId" th:value="bookId">
+
+        <label>Name:</label>
+        <input type="text" name="title" th:value="${title}" required>
+        <br />
+
+        <label>Genre:</label>
+        <input type="text" name="title" th:value="${genre}" >
+
+        <label>Average rating:</label>
+        <input type="number" name="averageRating" th:value="${averageRating != null} ? ${averageRating} : ''" step=".01" min="0" value="0" required />
+        <br />
+
+        <label>Author Id:</label>
+        <input type="text" name="authorId" th:value="${authorId != null} ? ${authorId} : ''" required/>
+        <br />
+
+        <button th:text="${bookId != null ? 'Edit' : 'Add'} + ' book'" type="submit"></button>
+    </form>
+</main>
+</body>
+</html>
